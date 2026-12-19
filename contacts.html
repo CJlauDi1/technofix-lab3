@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Адреса, графік роботи та форма заявки на ремонт у сервісному центрі ТехноФікс.">
+  <title>Контакти — ТехноФікс</title>
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#content">Перейти до основного вмісту</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html">
+        <img src="images/favicon.svg" alt="" width="36" height="36">
+        <span class="logo-text">Техно<b>Фікс</b></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Відкрити меню">
+        <span class="visually-hidden">Меню</span>
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <nav class="main-nav" id="main-nav" aria-label="Головне меню">
+        <ul>
+          <li><a href="index.html">Головна</a></li>
+          <li><a href="about.html">Про нас</a></li>
+          <li><a href="services.html">Послуги та ціни</a></li>
+          <li><a href="gallery.html">Наші роботи</a></li>
+          <li><a href="contacts.html" aria-current="page">Контакти</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="content">
+    <section class="page-title">
+      <div class="container">
+        <h1>Контакти</h1>
+        <p>Залиште заявку — ми зателефонуємо протягом 30 хвилин у робочий час</p>
+      </div>
+    </section>
+
+    <section class="section container contact-grid">
+      <div>
+        <h2>Як нас знайти</h2>
+        <address>
+          <ul class="contact-list">
+            <li><strong>Адреса:</strong> м. Київ, вул. Прикладна, 12 (навчальна адреса)</li>
+            <li><strong>Телефон:</strong> <a href="tel:+380000000000">+380 00 000 00 00</a></li>
+            <li><strong>Email:</strong> <a href="mailto:info@technofix.example">info@technofix.example</a></li>
+          </ul>
+        </address>
+        <h3>Графік роботи</h3>
+        <ul class="contact-list">
+          <li>Понеділок – п'ятниця: 9:00–19:00</li>
+          <li>Субота: 10:00–16:00</li>
+          <li>Неділя: вихідний</li>
+        </ul>
+        <div class="map-placeholder">
+          <h3>Як дістатися</h3>
+          <p>5 хвилин пішки від станції метро. Вхід з боку двору, табличка «ТехноФікс».</p>
+        </div>
+      </div>
+
+      <form class="form" id="repair-form" action="#" method="post" novalidate>
+        <h2>Заявка на ремонт</h2>
+        <div class="field">
+          <label for="name">Ваше ім'я *</label>
+          <input id="name" aria-describedby="name-error" name="name" type="text" required minlength="2" maxlength="60" autocomplete="name">
+          <span class="field-error" id="name-error">Вкажіть ім'я — щонайменше 2 символи</span>
+        </div>
+        <div class="field">
+          <label for="phone">Телефон *</label>
+          <input id="phone" aria-describedby="phone-error" name="phone" type="tel" required pattern="\+?[\d\s\-\(\)]{10,18}" title="Номер телефону, напр. +380 00 000 00 00" placeholder="+380 00 000 00 00" autocomplete="tel" inputmode="tel">
+          <span class="field-error" id="phone-error">Введіть номер, напр. +380 00 000 00 00 (10–18 символів)</span>
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" aria-describedby="email-error" name="email" type="email" autocomplete="email">
+          <span class="field-error" id="email-error">Введіть коректну адресу, напр. name@mail.com</span>
+        </div>
+        <div class="field">
+          <label for="device">Тип пристрою *</label>
+          <select id="device" aria-describedby="device-error" name="device" required>
+            <option value="">— оберіть —</option>
+            <option value="laptop">Ноутбук</option>
+            <option value="pc">Стаціонарний ПК</option>
+            <option value="monitor">Монітор</option>
+            <option value="storage">Накопичувач (HDD/SSD/флешка)</option>
+            <option value="other">Інше</option>
+          </select>
+          <span class="field-error" id="device-error">Оберіть тип пристрою зі списку</span>
+        </div>
+        <fieldset>
+          <legend>Як передати техніку?</legend>
+          <div class="radio-row">
+            <label><input type="radio" name="delivery" value="self" checked> Привезу сам(а)</label>
+            <label><input type="radio" name="delivery" value="courier"> Потрібен кур'єр</label>
+          </div>
+        </fieldset>
+        <div class="field">
+          <label for="problem">Опишіть проблему *</label>
+          <textarea id="problem" aria-describedby="problem-error" name="problem" required minlength="10" maxlength="500" placeholder="Наприклад: ноутбук не вмикається після оновлення"></textarea>
+          <span class="field-error" id="problem-error">Опишіть проблему детальніше — щонайменше 10 символів</span>
+        </div>
+        <div class="field check">
+          <label><input type="checkbox" name="agree" required aria-describedby="agree-error"> Погоджуюся на обробку персональних даних *</label>
+          <span class="field-error" id="agree-error">Потрібна ваша згода на обробку даних</span>
+        </div>
+        <button class="btn" type="submit">Надіслати заявку</button>
+        <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p><strong>ТехноФікс</strong> — сервісний центр ремонту комп'ютерної техніки</p>
+        <p>&copy; <span id="year">2026</span> ТехноФікс. Навчальний проєкт: Галій Антон, КІ-42.</p>
+      </div>
+      <div>
+        <p>Телефон: <a href="tel:+380000000000">+380 00 000 00 00</a></p>
+        <p>Email: <a href="mailto:info@technofix.example">info@technofix.example</a></p>
+      </div>
+    </div>
+  </footer>
+  <script src="js/main.js" defer></script>
+</body>
+</html>

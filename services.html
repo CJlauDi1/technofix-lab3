@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Перелік послуг сервісного центру ТехноФікс і орієнтовні ціни на ремонт комп'ютерів і ноутбуків.">
+  <title>Послуги та ціни — ТехноФікс</title>
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#content">Перейти до основного вмісту</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="logo" href="index.html">
+        <img src="images/favicon.svg" alt="" width="36" height="36">
+        <span class="logo-text">Техно<b>Фікс</b></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Відкрити меню">
+        <span class="visually-hidden">Меню</span>
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <nav class="main-nav" id="main-nav" aria-label="Головне меню">
+        <ul>
+          <li><a href="index.html">Головна</a></li>
+          <li><a href="about.html">Про нас</a></li>
+          <li><a href="services.html" aria-current="page">Послуги та ціни</a></li>
+          <li><a href="gallery.html">Наші роботи</a></li>
+          <li><a href="contacts.html">Контакти</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="content">
+    <section class="page-title">
+      <div class="container">
+        <h1>Послуги та ціни</h1>
+        <p>Орієнтовна вартість робіт. Точну ціну називаємо після безкоштовної діагностики</p>
+      </div>
+    </section>
+
+    <section class="section container" aria-labelledby="main-services">
+      <h2 id="main-services">Основні напрями</h2>
+      <ul class="cards">
+        <li class="card">
+          <img src="images/gallery-laptop.webp" alt="Ілюстрація: ноутбук з увімкненим екраном" width="600" height="390" loading="lazy">
+          <h3>Ремонт ноутбуків</h3>
+          <p>Заміна екранів, клавіатур, роз'ємів живлення, ремонт після потрапляння рідини.</p>
+        </li>
+        <li class="card">
+          <img src="images/gallery-pc-build.webp" alt="Ілюстрація: системний блок і монітор" width="600" height="390" loading="lazy">
+          <h3>Збирання та апгрейд ПК</h3>
+          <p>Підбір комплектуючих, збирання, встановлення SSD і додаткової пам'яті.</p>
+        </li>
+        <li class="card">
+          <img src="images/gallery-data-recovery.webp" alt="Ілюстрація: відкритий жорсткий диск" width="600" height="390" loading="lazy">
+          <h3>Відновлення даних</h3>
+          <p>Повертаємо фото, документи й робочі файли з пошкоджених накопичувачів.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="section container" aria-labelledby="prices-title">
+      <h2 id="prices-title">Прайс-лист</h2>
+      <div class="table-wrap">
+      <table class="price-table">
+        <caption>Ціни на найпопулярніші послуги</caption>
+        <thead>
+          <tr>
+            <th scope="col">Послуга</th>
+            <th scope="col">Вартість</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Діагностика ноутбука або ПК</td>
+            <td>безкоштовно</td>
+          </tr>
+          <tr>
+            <td>Чистка від пилу із заміною термопасти</td>
+            <td>від 600 грн</td>
+          </tr>
+          <tr>
+            <td>Встановлення Windows / Linux із драйверами</td>
+            <td>від 500 грн</td>
+          </tr>
+          <tr>
+            <td>Заміна матриці ноутбука</td>
+            <td>від 400 грн + деталь</td>
+          </tr>
+          <tr>
+            <td>Заміна клавіатури ноутбука</td>
+            <td>від 350 грн + деталь</td>
+          </tr>
+          <tr>
+            <td>Ремонт материнської плати</td>
+            <td>від 1200 грн</td>
+          </tr>
+          <tr>
+            <td>Відновлення даних з HDD / SSD</td>
+            <td>від 1500 грн</td>
+          </tr>
+          <tr>
+            <td>Збирання ПК з комплектуючих клієнта</td>
+            <td>від 800 грн</td>
+          </tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="note">Ціни вказано без урахування вартості деталей. Термінове виконання (протягом дня) — +30 % до вартості робіт.</p>
+    </section>
+
+    <section class="section container" aria-labelledby="extra-title">
+      <h2 id="extra-title">Додатково</h2>
+      <ul>
+        <li>Безкоштовний кур'єр по місту при замовленні ремонту від 1000 грн.</li>
+        <li>Обслуговування офісної техніки за договором для компаній.</li>
+        <li>Консультації з вибору нового ноутбука чи комплектуючих.</li>
+      </ul>
+      <p><a class="btn" href="contacts.html#repair-form">Замовити ремонт</a></p>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p><strong>ТехноФікс</strong> — сервісний центр ремонту комп'ютерної техніки</p>
+        <p>&copy; <span id="year">2026</span> ТехноФікс. Навчальний проєкт: Галій Антон, КІ-42.</p>
+      </div>
+      <div>
+        <p>Телефон: <a href="tel:+380000000000">+380 00 000 00 00</a></p>
+        <p>Email: <a href="mailto:info@technofix.example">info@technofix.example</a></p>
+      </div>
+    </div>
+  </footer>
+  <script src="js/main.js" defer></script>
+</body>
+</html>

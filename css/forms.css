@@ -1,0 +1,187 @@
+/* ==========================================================================
+   forms.css — поля, кнопки форми, повідомлення про помилки та стани валідації.
+   Валідація: HTML5-атрибути (required, minlength, pattern, type="email")
+   + псевдокласи :user-invalid / :user-valid. Для старіших браузерів —
+   фолбек через класи .is-touched / .was-validated / .has-error (ставить JS).
+   ========================================================================== */
+
+.form {
+  padding: 1.2rem;
+  background: #fff;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.form h2 {
+  margin-bottom: 1.2rem;
+}
+.form fieldset {
+  margin: 0 0 1rem;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.form legend {
+  margin-bottom: 0.5rem;
+  padding: 0;
+  font-weight: 600;
+}
+
+/* ---------- Поле ---------- */
+.field {
+  margin-bottom: 1rem;
+}
+.field label {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-weight: 600;
+}
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  min-height: 46px;
+  padding: 0.65rem 0.8rem;
+  border: 2px solid #b9c6d4;
+  border-radius: 8px;
+  background: #fff;
+  font-size: 1rem; /* ≥16px: iOS Safari не масштабує сторінку при фокусі */
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  transition: border-color var(--t), box-shadow var(--t), background-color var(--t);
+}
+.field textarea {
+  min-height: 130px;
+  resize: vertical;
+}
+.field input::placeholder,
+.field textarea::placeholder {
+  color: #8796a8;
+  opacity: 1; /* Firefox робить плейсхолдер напівпрозорим */
+}
+.field input:hover,
+.field select:hover,
+.field textarea:hover {
+  border-color: #8ea3b8;
+}
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: var(--teal);
+  box-shadow: 0 0 0 4px rgba(0, 168, 150, 0.22);
+}
+
+/* Власна стрілка select (appearance: none прибирає системну) */
+.field select {
+  padding-right: 2.6rem;
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2310203a' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.85rem center;
+  background-size: 18px;
+}
+.field select::-ms-expand {
+  display: none;
+}
+
+/* ---------- Чекбокс і радіокнопки ---------- */
+.radio-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.5rem;
+}
+.radio-row label,
+.check label {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  margin: 0;
+  font-weight: 400;
+  cursor: pointer;
+}
+.form input[type="checkbox"],
+.form input[type="radio"] {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  min-height: 0;
+  margin: 1px 0 0;
+  padding: 0;
+  accent-color: var(--teal-dark);
+  cursor: pointer;
+}
+
+/* ---------- Повідомлення про помилку під полем ---------- */
+.field-error {
+  display: block;
+  /* Місце зарезервовано заздалегідь: поява тексту не зсуває кнопку під курсором */
+  min-height: 1.4em;
+  margin-top: 0.25rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--error);
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity var(--t);
+}
+.field.has-error .field-error {
+  visibility: visible;
+  opacity: 1;
+}
+.field.has-error .field-error::before {
+  content: "⚠ ";
+}
+
+/* Сучасні браузери: стан поля визначає :user-invalid (після взаємодії) */
+.field input:user-invalid,
+.field select:user-invalid,
+.field textarea:user-invalid {
+  border-color: var(--error);
+  background-color: var(--error-bg);
+}
+.field input:user-valid:not([type="checkbox"]):not([type="radio"]),
+.field select:user-valid,
+.field textarea:user-valid {
+  border-color: var(--success);
+}
+
+/* Фолбек для браузерів без :user-invalid */
+.field.has-error input:not([type="checkbox"]):not([type="radio"]),
+.field.has-error select,
+.field.has-error textarea {
+  border-color: var(--error);
+  background-color: var(--error-bg);
+}
+.field.has-error input[type="checkbox"] {
+  outline: 2px solid var(--error);
+  outline-offset: 2px;
+}
+
+/* ---------- Підсумкове повідомлення ---------- */
+.form-status {
+  margin: 1rem 0 0;
+  font-weight: 600;
+  color: var(--teal-dark);
+}
+.form-status.error {
+  padding: 0.8rem 1rem;
+  border-left: 5px solid var(--error);
+  border-radius: 6px;
+  background: var(--error-bg);
+  color: var(--error);
+}
+.form-status.success {
+  padding: 0.8rem 1rem;
+  border-left: 5px solid var(--success);
+  border-radius: 6px;
+  background: var(--success-bg);
+  color: var(--success);
+}
+.form-status:empty {
+  display: none;
+}
+.form .btn {
+  width: 100%;
+}

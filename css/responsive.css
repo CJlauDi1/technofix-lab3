@@ -1,0 +1,121 @@
+/* ==========================================================================
+   responsive.css — медіазапити (mobile-first, min-width)
+     ≥ 600px  — великі телефони, планшети в портреті
+     ≥ 801px  — планшети в ландшафті, ноутбуки (меню стає горизонтальним)
+     ≥ 1100px — широкі екрани
+   Старий поріг 800px з лаби 2 збережено: бургер ховається з 801px.
+   ========================================================================== */
+
+@media (min-width: 600px) {
+  .container {
+    padding-inline: 1.5rem;
+  }
+  .form {
+    padding: 1.6rem;
+  }
+  .hero-actions .btn {
+    min-width: 200px;
+  }
+  .footer-inner {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+  .form .btn {
+    width: auto;
+  }
+}
+
+@media (min-width: 801px) {
+  :root {
+    --header-h: 72px;
+  }
+
+  /* Бургер зникає, меню — горизонтальний ряд */
+  .nav-toggle {
+    display: none;
+  }
+  .main-nav {
+    position: static;
+    display: block;
+    visibility: visible;
+    background: none;
+    border: 0;
+    box-shadow: none;
+    transition: none;
+  }
+  .main-nav ul {
+    display: flex;
+    gap: 0.3rem;
+    overflow: visible;
+  }
+  .main-nav a {
+    padding: 0.45rem 0.85rem;
+    border: 0;
+    border-radius: 8px;
+  }
+
+  .section {
+    padding-block: 2.5rem;
+  }
+  .page-title {
+    padding-block: 2.5rem;
+  }
+
+  .hero-inner {
+    grid-template-columns: 1fr 1.1fr;
+    gap: 2rem;
+    padding-block: 3rem;
+  }
+  .two-col {
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+  }
+  .contact-grid {
+    grid-template-columns: 1fr 1.3fr;
+  }
+  /* Форма «прилипає» при прокрутці довгої лівої колонки */
+  .contact-grid > .form {
+    position: -webkit-sticky;
+    position: sticky;
+    top: calc(var(--header-h) + 1rem);
+  }
+}
+
+@media (min-width: 1100px) {
+  .hero-inner {
+    padding-block: 4rem;
+  }
+  .cards {
+    gap: 1.6rem;
+  }
+}
+
+/* ---------- Друк ---------- */
+@media print {
+  .site-header,
+  .nav-toggle,
+  .skip-link,
+  .btn,
+  .hero-actions {
+    display: none !important;
+  }
+  body {
+    background: #fff;
+    color: #000;
+  }
+  .hero,
+  .page-title,
+  .site-footer {
+    background: none;
+    color: #000;
+  }
+  .hero p,
+  .page-title p {
+    color: #000;
+  }
+  a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 0.8em;
+  }
+}
